@@ -1,0 +1,133 @@
+<html>
+<head>
+            <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+       <body>
+        <table border="1">
+          <tr>
+             <td colspan="4">
+                <input type="text" id="inputBox" value="0"/>
+             </td>
+          </tr>
+          <tr>
+            <td class="digitButton" onclick="digitBtPressed('7')">7</td>
+            <td class="digitButton" onclick="digitBtPressed('8')">8</td>
+            <td class="digitButton" onclick="digitBtPressed('9')">9</td>
+            <td class="operatorButton" onclick="operatorBtPressed('*')">x</td>
+          </tr>
+          <tr>
+            <td class="digitButton" onclick="digitBtPressed('4')">4</td>
+            <td class="digitButton" onclick="digitBtPressed('5')">5</td>
+            <td class="digitButton" onclick="digitBtPressed('6')">6</td>
+            <td class="operatorButton" onclick="operatorBtPressed('-')">-</td>
+          </tr>
+
+          <tr>
+            <td class="digitButton" onclick="digitBtPressed('1')">1</td>
+            <td class="digitButton" onclick="digitBtPressed('2')">2</td>
+            <td class="digitButton" onclick="digitBtPressed('3')">3</td>
+            <td class="operatorButton" onclick="operatorBtPressed('+')">+</td>
+          </tr>
+
+          <tr>
+            <td class="digitButton" onclick="digitBtPressed('0')">0</td>
+           
+            <td onclick="btnACPressed()">AC</td>
+            <td class="operatorButton" onclick="operatorBtPressed('/')">/</td>
+          </tr>
+
+          <tr>
+              <td class="operatorButton" colspan="4" onclick="equalsBtnPressed()">=</td>
+          </tr>
+        </table>
+        <script>
+                var newline = true;  //Boolean variable. Determine if the next thing the user types is a new line
+                   var value1;
+                   var currentOperator;
+            //Event handler for when the AC button is pressed
+            //Clears the input box and sets newline to true
+                function digitBtPressed(button) {
+                    if (newline) {
+                      currentInput = button;
+                        document.getElementById("inputBox").value = button;
+                        newline = false;
+                    }
+                    else{
+                      currentInput += button;
+                    var currentValue = document.getElementById("inputBox").value;
+                    document.getElementById("inputBox").value = currentValue + button;
+                    }
+                    
+                }
+
+                function btnACPressed() {
+                  currentInput= "";
+                    document.getElementById("inputBox").value = "0";
+                    newline = true;
+                  
+                }
+        
+                //Event handler for operator buttons
+                function operatorBtPressed(operator) {
+                  currentOperator = operator;
+                  value1=parseInt(document.getElementById("inputBox").value);
+                    if (newline) {
+                        return;
+                    }
+                    var currentValue = document.getElementById("inputBox").value;
+                    if (currentValue === "0") {
+                        currentValue = "";
+                    }
+                    document.getElementById("inputBox").value = currentValue + operator;
+                    newline = true;
+                }
+
+                //Event handler for equals to buttons
+                function equalsBtnPressed(operator) {
+                  try {
+                  const result = eval(currentInput);  
+                  document.getElementById("inputBox").value = result;
+                  currentInput = result.toString();  
+                  newline = true;
+                  } 
+                  catch (err) {
+                  document.getElementById("inputBox").value = "Error";
+                  currentInput = "";
+                  newline = true;
+                 }
+                  var value2 = parseInt(document.getElementById("inputBox").value);
+                  var finalTotal;
+
+                  switch (currentOperator) { 
+                    case '+':
+                      finalTotal = value1 + value2;
+                      break;
+                    case '-':
+                      finalTotal = value1 - value2;
+                      break;
+                    case '*':
+                      finalTotal = value1 * value2;
+                      break;
+                    case '/':
+                      finalTotal = value1 / value2;
+                      break;
+                  }
+                  document.getElementById("inputBox").value = finalTotal;
+                  value1 = 0;
+                  newline = true;
+                    }
+
+                function calculate() {
+                     try {
+                     currentValue = eval(currentValue).toString();
+                     document.getElementById("inputBox").value = currentValue;
+                     newline = true;
+                    } catch {
+                    document.getElementById("inputBox").value = "Error";
+                    currentValue = "";
+                    newline = true;
+         }
+        } 
+        </script>
+       </body>
+</html>
